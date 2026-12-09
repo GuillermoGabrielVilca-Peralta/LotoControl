@@ -1,2 +1,2 @@
 LotoControl es un sistema que se encarga de prevenir los accidentes laborales con máquinas de alto riesgo en industrias de todo tipo, optimiza el procedimiento del LOTO para evitar paralizacion de actividades y mejora de mantenimiento. Para la ejecucion aun no se muestra debido a que se están vinculando a pasos de aprendizaje asi que por el momento en el laboratorio 0 no contamos eso. En cuanto a la estructura cuenta con un proyecto consola y otro de dominio por el momento y está adaptado a git
-## Decisiones
+## [Decisiones](docs/Decisiones)

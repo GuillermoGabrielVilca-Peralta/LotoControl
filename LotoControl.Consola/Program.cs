@@ -1,0 +1,1 @@
+﻿Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
