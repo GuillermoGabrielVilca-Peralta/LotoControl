@@ -1,9 +1,0 @@
-# 0000 · Estructura de la solución
-## Contexto
-Creo aqui para el contexto se analizaría que sistema deseamos crear es decir si es básico estilo prueba para conocmiento o armar un sistema escalado que a inicio sea básico o de golpe trabajar un sistema nivel empresarial mediante eso y los requerimientos empezar a elegir como lo trabajaremos que patrones entidades todo eso
-## Opciones consideradas
-las opciones principales como se dijo en contexto puede ser que nivel de sistema vamos a querer y para que
-## Decisión
-sobre elegir la estructura plana como hoy permite para hacer pruebas el afianzar conocimiento no tanto más que eso el ya implementar carpetas src o test son mas para sistemas que se piensan escalar para ir probando validaciones diferentes errores que puedan marcar al sistema sin que lo afecte todo pero si existan errores y sobre un proyecto o por serparado es mucho mejor el separarlo debido a que el conocimiento que tuve y lo que hicimos ahora dominio tiene sus propias funciones y consola tambien al igual creo que existe apllication o infrastructure que es mas avanzado pero si es mucho mejor dividirlo ya que permite tener mejor control del codigo y optimizacion de este
-## Consecuencias
-Consecuencias creo que seria caer en la mala practica de no eespecificar donded está cada codigo lo malo de un solo proyeto es quue tendremos toodo en un proyecto entonces estará muy cargado y para buscar errores es un poco mas complicado mientras que al dividirlo tambien puede haber errores si es que no se especificac o si es que no conocen el patron que estamos llevando para fragmentar o modular el ccodigo
