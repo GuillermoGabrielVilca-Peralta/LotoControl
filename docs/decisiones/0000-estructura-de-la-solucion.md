@@ -1,29 +1,47 @@
 # 0000 · Estructura de la solución
-## Contexto
-Creo aqui para el contexto se analizaría que sistema deseamos crear es decir si es básico estilo prueba para conocmiento o armar un sistema escalado que a inicio sea básico o de golpe trabajar un sistema nivel empresarial mediante eso y los requerimientos empezar a elegir como lo trabajaremos que patrones entidades todo eso.
 
-Actualmente se sabe que un trabajador debe tener rol autorizado y conocimiento de LOTO para colocar un candado.
-Un candado personal solo puede retirarlo el dueño.
-Un candado no puede estar en 2 lugares al mismo tiempo.
-No se puede pasar a intervencion sin verificar energía cero en todos los puntos de aislamiento.
-Un equipo no puede liberarse mientras quede algun candado colocado.
-Un equipo no puede tener 2 bloqueos activos.
-El retiro forzado exige un supervisor distinto dedl dueño del candado.
-Toda accion queda en auditoría.
-Cada aislamiento con 1 fuenten de energía del equipo.
-La verificación de energiía cero depende del tipo de energía.
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-09
+
+## Contexto
+- LotoControl empieza como aplicación de consola, pero la hoja de ruta incluye una API REST
+  con base de datos.
+- Las reglas del procedimiento LOTO (solo el dueño retira su candado, no se interviene sin
+  energía cero verificada, no se libera un equipo con candados puestos) son el corazón del
+  sistema. Deben seguir iguales cuando la interfaz cambie de consola a API.
+- Hay un solo desarrollador y el sistema todavía es pequeño.
+
+Necesitamos una estructura que permita reemplazar la interfaz sin reescribir las reglas,
+y que no sea más compleja de lo que el proyecto necesita hoy.
 
 ## Opciones consideradas
-las opciones principales como se dijo en contexto puede ser que nivel de sistema vamos a querer y para que.
+**A) Un solo proyecto de consola con todo adentro.**
+- A favor: lo más simple de crear y de entender.
+- En contra: las reglas quedan mezcladas con la lectura y la escritura en consola. Para pasar a una API habría que separarlas a mano.
 
-Un proyecto puede tener ventaja de unificar todo en uno solo es decir monolito eficaz desde hace mucho tiempo pero en la actualidad no rinde de la misma manera frente a otras arquitecturas de sistemas
-El tener el código modularizado facilita el mantenimiento y escalamiento de este pero a su vez se debe conocer a detalle los patrones utilizados y como modulariza el sistema el código.
+**B) Dos proyectos en la raíz: `LotoControl.Dominio` (biblioteca de clases) y `LotoControl.Consola`, que referencia a Dominio.**
+- A favor: las reglas quedan aisladas, y el compilador impide que dependan de la interfaz. La consola se puede reemplazar por una API.
+- En contra: un proyecto más que mantener, y hay que respetar la separación: nada de lógica de negocio en la consola.
 
+**C) Estructura por capas con carpetas `src/` y `tests/` (Domain, Application, Infrastructure, Api).**
+- A favor: es la estructura habitual en sistemas grandes, y está lista para crecer.
+- En contra: hoy no hay base de datos, ni API, ni casos de uso. Serían proyectos vacíos que suman complejidad sin beneficio.
 
 ## Decisión
-Elegimos implmenetar tests ya que permite ver poco a poco como anvazará el codigo, sobre elegir la estructura plana como hoy permite para hacer pruebas el afianzar conocimiento no tanto más que eso el ya implementar carpetas src o test son mas para sistemas que se piensan escalar para ir probando validaciones diferentes errores que puedan marcar al sistema sin que lo afecte todo pero si existan errores y sobre un proyecto o por serparado es mucho mejor el separarlo debido a que el conocimiento que tuve y lo que hicimos ahora dominio tiene sus propias funciones y consola tambien al igual creo que existe apllication o infrastructure que es mas avanzado pero si es mucho mejor dividirlo ya que permite tener mejor control del codigo y optimizacion de este
+Elegimos la **opción B**: dos proyectos en la raíz de la solución, donde `LotoControl.Consola`
+referencia a `LotoControl.Dominio` y nunca al revés.
+
+Así separamos lo que no cambia (las reglas LOTO) de lo que sí va a cambiar (la interfaz),
+sin pagar todavía el costo de una arquitectura por capas que el sistema aún no necesita.
+
 ## Consecuencias
-Consecuencias creo que seria caer en la mala practica de no eespecificar donded está cada codigo lo malo de un solo proyeto es quue tendremos toodo en un proyecto entonces estará muy cargado y para buscar errores es un poco mas complicado mientras que al dividirlo tambien puede haber errores si es que no se especificac o si es que no conocen el patron que estamos llevando para fragmentar o modular el ccodigo.
-El tener un sistema modularizado en parte optimiza el escalamiento de este pero a su vez se debe tener conocimiento y lógica para repartir el código de manera adecuada lo cuál esto sería más notorio en una API ya con diferentes proyectos dentro fusionar hexagonal con diferentes patrones y personalizarla al sistema y conocimiento que tengamos lo cuál ese es el riesgo que se tendría
-### Cuando?
-Esto sería visible en una API o un poco más de escalamiento a diferencia de este lab0 que es una pequeña introducción para empezar a crear la API
+- ✅ Las reglas se pueden probar y reutilizar sin la consola.
+- ✅ Pasar a una API implica agregar un proyecto, no reescribir el dominio.
+- ⚠️ Hay que vigilar que no se escriba lógica de negocio en `LotoControl.Consola`.
+- ⚠️ La raíz plana se va a llenar a medida que se agreguen proyectos.
+
+La solución sigue siendo un **monolito**: se compila y se ejecuta como un solo programa.
+Dividir el código en proyectos es organización interna; no equivale a separarlo en servicios.
+
+**Revisaremos esta decisión** cuando se agregue el proyecto de pruebas o la API.
+Lo probable es migrar a `src/` y `tests/`, con un ADR nuevo que reemplace a este.
