@@ -26,7 +26,7 @@ Console.WriteLine("Ficha del equipo");
 Console.WriteLine($"Codigo:             {codigo}");
 Console.WriteLine($"Nombre:             {nombre}");
 Console.WriteLine($"Area:               {area}");
-Console.WriteLine($"Puntos de energia:  {puntosEnergia} (dato válido: {puntosValidos})");
+Console.WriteLine($"Puntos de energia:  {puntosEnergia} dato válido: {puntosValidos}");
 Console.WriteLine($"En servicio:        {enServicio}");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -37,13 +37,13 @@ Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
 Console.WriteLine();
 Console.Write(" Cuantos minutos es la duración: ");
 bool duracionhoras = int.TryParse(Console.ReadLine(), out int duracion);
-var duracion2 = (double)duracion / 60;
+var duracion2 = duracion / 60.0;
 var duracion3 = duracion % 60;
 
 Console.WriteLine();
 Console.WriteLine("Solucion");
-Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras})");
-Console.WriteLine($"Duracion:  {duracion2:F0} h {duracion3} min)");
+Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras}");
+Console.WriteLine($"Duracion:  {(int)duracion2} h {duracion3} min");
 
 //--------------------------------------------------------------------------------------------------------------------
 
@@ -54,7 +54,7 @@ Console.WriteLine();
 Console.Write(" Cuantos kW quieres transformar a HP: ");
 bool cambiohp = double.TryParse(Console.ReadLine(), out double kw);
 const double KwAHp = 1.34102;
-Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp})");
+Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp}");
 
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -69,24 +69,6 @@ int.TryParse(Console.ReadLine(), out int candados);
 
 const decimal PrecioCandado = 85.50m;
 
-Console.WriteLine($"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2})");
+Console.WriteLine($"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
 
 //--------------------------------------------------------------------------------------------------------------------
-//Para predecir
-Console.WriteLine(7 / 2);
-Console.WriteLine(7 / 2.0);
-Console.WriteLine(7 % 3);
-Console.WriteLine("5" + 3);
-Console.WriteLine(5 + 3 + "5");
-Console.WriteLine("5" + 3 + 5);
-int x = 10;
-x += 5;
-x++;
-Console.WriteLine(x);
-double d = 10 / 4;
-Console.WriteLine(d);
-int puntos = int.MaxValue;
-puntos++;
-Console.WriteLine(puntos);
-
-
