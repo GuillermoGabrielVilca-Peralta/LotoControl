@@ -26,7 +26,7 @@ Console.WriteLine("Ficha del equipo");
 Console.WriteLine($"Codigo:             {codigo}");
 Console.WriteLine($"Nombre:             {nombre}");
 Console.WriteLine($"Area:               {area}");
-Console.WriteLine($"Puntos de energia:  {puntosEnergia} dato válido: {puntosValidos}");
+Console.WriteLine($"Puntos de energia:  {puntosEnergia} (dato válido: {puntosValidos})");
 Console.WriteLine($"En servicio:        {enServicio}");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -42,7 +42,7 @@ var duracion3 = duracion % 60;
 
 Console.WriteLine();
 Console.WriteLine("Solucion");
-Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras}");
+Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras})");
 Console.WriteLine($"Duracion:  {(int)duracion2} h {duracion3} min");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -54,7 +54,7 @@ Console.WriteLine();
 Console.Write(" Cuantos kW quieres transformar a HP: ");
 bool cambiohp = double.TryParse(Console.ReadLine(), out double kw);
 const double KwAHp = 1.34102;
-Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp}");
+Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp})");
 
 
 //--------------------------------------------------------------------------------------------------------------------
