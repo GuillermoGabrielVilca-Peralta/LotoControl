@@ -1,5 +1,6 @@
 ﻿
 
+
 Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -84,7 +85,7 @@ else
 
 //--------------------------------------------------------------------------------------------------------------------
 
-/*
+
 //LOTO 006 DURACION DE UN BLOQUEO
 
 Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
@@ -127,5 +128,49 @@ Console.WriteLine(
     $"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
 
 //--------------------------------------------------------------------------------------------------------------------
-*/
 
+// LOTO 011 - PUEDE ESTE TRABAJADOR COLOCAR SU CANDADO?
+
+Console.WriteLine("Escribe la letra del rol que tengas:  a) Autorizado  s) Supervisor  f) Afectado): ");
+Console.Write("Elige (a/s/f): ");
+string rol = (Console.ReadLine() ?? "").Trim().ToLower();
+if (rol != "a" && rol != "s" && rol != "f")
+{
+    Console.WriteLine("[ERROR] Rol no válido, debe ser una de las letras: a | s | f ");
+}
+else
+{
+    Console.WriteLine("tiene capacitación vigente? (s/n):");
+    string capacitacion =  (Console.ReadLine() ?? "").Trim().ToLower();
+    if (capacitacion != "s" && capacitacion != "n")
+    {
+        Console.WriteLine("[ERROR] Responde s o n.");
+    }
+    else
+    {
+        bool esAutorizado = rol == "a";
+        bool capacitado = capacitacion == "s";
+        bool puedeBloquear = esAutorizado && capacitado;
+        
+        Console.WriteLine();
+        if (puedeBloquear)
+        {
+            Console.WriteLine("Puede colocar su candado");
+        }
+        else
+        {
+            Console.WriteLine("No Puede colocar su candado");
+            if (!esAutorizado)
+            {
+                Console.WriteLine("Razón: Solo un trabajdor Autorizado puede bloquear.");
+            }
+
+            if (!capacitado)
+            {
+                Console.WriteLine("Razón: Capacitación de LOTO vencida.");
+            }
+        }
+    }
+}
+
+//--------------------------------------------------------------------------------------------------------------------
