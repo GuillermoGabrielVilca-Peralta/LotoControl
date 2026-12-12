@@ -83,20 +83,43 @@ else
 
 //--------------------------------------------------------------------------------------------------------------------
 
-
-//LOTO 006 DURACION DE UN BLOQUEO
+// LOTO 006 / LOTO 013 Alerta por la duración del bloqueo
 
 Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
 Console.WriteLine();
 Console.Write(" Cuantos minutos es la duración: ");
 bool duracionhoras = int.TryParse(Console.ReadLine(), out int duracion);
-var duracion2 = duracion / 60.0;
-var duracion3 = duracion % 60;
+if (!duracionhoras || duracion <=0 )
+{
+    Console.WriteLine("[Error] La duración debe ser un número mayor que 0");
+}
+else
+{
+    double horasDecimales = duracion / 60.0;
+    int horasEnteras = duracion / 60;
+    int minutosRestantes = duracion % 60;
 
-Console.WriteLine();
-Console.WriteLine("Solucion");
-Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras})");
-Console.WriteLine($"Duracion:  {(int)duracion2} h {duracion3} min");
+    string aviso;
+    if (duracion > 720)
+    {
+        aviso = "Excede el turno: renovar el bloqueo";
+    }
+    else if (duracion >= 480)
+    {
+        aviso = "Revisión del supervisor";
+    }
+    else
+    {
+        aviso = "Normal";
+    }
+    
+    Console.WriteLine();
+    Console.WriteLine("Solucion");
+    Console.WriteLine($"Duracion en horas :  {horasDecimales:F2} (dato válido: {duracionhoras})");
+    Console.WriteLine($"Duracion:            {(int)horasEnteras} h {minutosRestantes} min");
+    Console.WriteLine($"Aviso:               {aviso}");
+}
+
 
 //--------------------------------------------------------------------------------------------------------------------
 
@@ -191,3 +214,4 @@ string energia = fuenteEnergia switch
 };
 Console.WriteLine(energia);
 
+//--------------------------------------------------------------------------------------------------------------------
