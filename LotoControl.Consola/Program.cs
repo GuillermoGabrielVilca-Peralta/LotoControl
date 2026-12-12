@@ -1,6 +1,4 @@
 ﻿
-
-
 Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -174,3 +172,22 @@ else
 }
 
 //--------------------------------------------------------------------------------------------------------------------
+
+// LOTO 012 Como verificar energia cero segun la fuente
+
+Console.WriteLine("Que fuente de energía es: 1) Eléctrica  2) Mecánica  3) Hidráulica  4) Neumática  5) Química  6) Térmica  7) Gravitacional");
+Console.Write("Elige (1-7): ");
+int.TryParse(Console.ReadLine(), out int fuenteEnergia);
+string energia = fuenteEnergia switch
+{
+    1 => "Eléctrica: Medir ausencia de tensión con un detector o multímetro",
+    2 => "Mecánica: Intentar arrancar desde el control normal y confirmar que no se mueve",
+    3 => "Hidráulic: Manómetro en cero, con la presión residual liberada",
+    4 => "Neumática: Manómetro en cero, con la línea purgada",
+    5 => "Química: Líneas drenadas y válvulas cerradas; confirmar que no hay flujo",
+    6 => "Térmica: Medir la temperatura de la superficie y confirmar que es segura",
+    7 => "Gravitacional: Partes elevadas bajadas o calzadas mecánicamente",
+    _ => "Opción no válida"
+};
+Console.WriteLine(energia);
+
