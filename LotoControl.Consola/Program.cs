@@ -1,4 +1,5 @@
 ﻿
+
 Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -133,20 +134,35 @@ const double KwAHp = 1.34102;
 Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp})");
 
 
+
 //--------------------------------------------------------------------------------------------------------------------
 
 //LOTO 008 COSTO DE LOS CANDADOS DE UNA CUADRILLA
 
+bool datosvalidos = true;
 Console.Write(" Cuántos trabajadores hay en la cuadrilla: ");
-int.TryParse(Console.ReadLine(), out int trabajadores);
-
+bool nrotrabajadores = int.TryParse(Console.ReadLine(), out int trabajadores);
 Console.Write(" Cuántos candados quieres por trabajdor: ");
-int.TryParse(Console.ReadLine(), out int candados);
+bool nrocandados = int.TryParse(Console.ReadLine(), out int candados);
 
-const decimal PrecioCandado = 85.50m;
+if (!nrotrabajadores || trabajadores <= 0 )
+{
+    Console.WriteLine("[ERROR] Debe ingresar un numero de trabajadores mayor a 0");
+    datosvalidos = false;
+}
+if (!nrocandados || candados <= 0)
+{
+    Console.WriteLine("[ERROR] Debe ingresar un numero de candados mayor a 0");
+    datosvalidos = false;
+}
+if  (datosvalidos)
+{
+    const decimal PrecioCandado = 85.50m;
 
-Console.WriteLine(
-    $"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
+    Console.WriteLine(
+        $"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
+
+}
 
 //--------------------------------------------------------------------------------------------------------------------
 
