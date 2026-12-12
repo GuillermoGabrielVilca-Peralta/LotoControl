@@ -54,7 +54,7 @@ if (!puntosValidos)
 }
 else if (puntosEnergia < 1 || puntosEnergia > 10)
 {
-    Console.WriteLine("[Error] Los puntos de energía deben estar entre 1 y 10 (V2).");
+    Console.WriteLine("[ERROR] Los puntos de energía deben estar entre 1 y 10 (V2).");
     fichaValida = false;
 }
 
@@ -89,10 +89,10 @@ else
 Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
 Console.WriteLine();
 Console.Write(" Cuantos minutos es la duración: ");
-bool duracionhoras = int.TryParse(Console.ReadLine(), out int duracion);
-if (!duracionhoras || duracion <=0 )
+bool tiempoH = int.TryParse(Console.ReadLine(), out int duracion);
+if (!tiempoH || duracion <=0 )
 {
-    Console.WriteLine("[Error] La duración debe ser un número mayor que 0");
+    Console.WriteLine("[ERROR] La duración debe ser un número mayor que 0");
 }
 else
 {
@@ -116,8 +116,8 @@ else
     
     Console.WriteLine();
     Console.WriteLine("Solucion");
-    Console.WriteLine($"Duracion en horas :  {horasDecimales:F2} (dato válido: {duracionhoras})");
-    Console.WriteLine($"Duracion:            {(int)horasEnteras} h {minutosRestantes} min");
+    Console.WriteLine($"Duracion en horas :  {horasDecimales:F2}");
+    Console.WriteLine($"Duracion:            {horasEnteras} h {minutosRestantes} min");
     Console.WriteLine($"Aviso:               {aviso}");
 }
 
@@ -221,7 +221,7 @@ string energia = fuenteEnergia switch
 {
     1 => "Eléctrica: Medir ausencia de tensión con un detector o multímetro",
     2 => "Mecánica: Intentar arrancar desde el control normal y confirmar que no se mueve",
-    3 => "Hidráulic: Manómetro en cero, con la presión residual liberada",
+    3 => "Hidráulica: Manómetro en cero, con la presión residual liberada",
     4 => "Neumática: Manómetro en cero, con la línea purgada",
     5 => "Química: Líneas drenadas y válvulas cerradas; confirmar que no hay flujo",
     6 => "Térmica: Medir la temperatura de la superficie y confirmar que es segura",
