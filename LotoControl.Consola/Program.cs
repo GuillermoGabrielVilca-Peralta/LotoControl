@@ -1,49 +1,126 @@
-﻿Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
+﻿
+
+Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
 
-//LOTO 005 REGISTRAR EQUIPO DESDE CONSOLA
+// LOTO 005 / LOTO 0-10 Registrar y validar un equipo
 
 Console.WriteLine("Registro de equipo");
+bool fichaValida = true;
 
-Console.Write("Código: ");
-string codigo = Console.ReadLine() ?? "";
+Console.Write("Codigo: ");
+string codigo = (Console.ReadLine() ?? "").Trim();
+if (string.IsNullOrWhiteSpace(codigo))
+{   
+    Console.WriteLine("[ERROR] El código es obligatorio (V1).");
+    fichaValida = false;
+}
 
 Console.Write("Nombre: ");
-string nombre = Console.ReadLine() ?? "";   
+string nombre = (Console.ReadLine() ?? "").Trim();
 
-Console.Write("Área: ");
-string area = Console.ReadLine() ?? "";
+Console.WriteLine("Área: 1) Chancado  2) Molienda  3) Flotación  4) Transporte de Mineral");
+Console.Write("Elige (1-4): ");
+int.TryParse(Console.ReadLine(), out int opcionArea);
+string area;
+switch (opcionArea)
+{
+    case 1:
+        area = "Chancado";
+        break;
+    case 2:
+        area = "Molienda";
+        break;
+    case 3:
+        area = "Flotación";
+        break;
+    case 4:
+        area = "Transporte de Mineral";
+        break;
+    default:
+        area = "";
+        Console.WriteLine("[ERROR] Elige un área del 1 al 4 (V3).");
+        fichaValida = false;
+        break;
+}
 
-Console.Write("Puntos de energía: ");
+Console.Write("Puntos de energia (1-10): ");
 bool puntosValidos = int.TryParse(Console.ReadLine(), out int puntosEnergia);
+if (!puntosValidos)
+{
+    Console.WriteLine("[ERROR] Los puntos de energía deben ser un número entero.");
+    fichaValida = false;
+}
+else if (puntosEnergia < 1 || puntosEnergia > 10)
+{
+    Console.WriteLine("[Error] Los puntos de energía deben estar entre 1 y 10 (V2).");
+    fichaValida = false;
+}
 
 Console.Write("¿En servicio? (s/n): ");
-bool enServicio = (Console.ReadLine() ?? "") == "s";
+string respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
+bool enServicio = respuesta == "s";
+if (respuesta != "s" && respuesta != "n")
+{
+    Console.WriteLine("[ERROR] Responde s o n (V4).");
+    fichaValida = false;
+}
 
 Console.WriteLine();
-Console.WriteLine("Ficha del equipo");
-Console.WriteLine($"Codigo:             {codigo}");
-Console.WriteLine($"Nombre:             {nombre}");
-Console.WriteLine($"Area:               {area}");
-Console.WriteLine($"Puntos de energia:  {puntosEnergia} (dato válido: {puntosValidos})");
-Console.WriteLine($"En servicio:        {enServicio}");
+if (fichaValida)
+{
+    Console.WriteLine("Ficha del equipo");
+    Console.WriteLine($"Codigo:               {codigo}");
+    Console.WriteLine($"Nombre:               {nombre}");
+    Console.WriteLine($"Area:                 {area}");
+    Console.WriteLine($"Puntos:               {puntosEnergia}");
+    Console.WriteLine($"En servicio:          {(enServicio ? "Sí" : "No")}");
+}
+else
+{
+    Console.WriteLine("La ficha tiene errores. El equipo no se registró.");
+}
 
 //--------------------------------------------------------------------------------------------------------------------
 
-//LOTO 006 DURACION DE UN BLOQUEO
+// LOTO 006 / LOTO 013 Alerta por la duración del bloqueo
 
 Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
 Console.WriteLine();
 Console.Write(" Cuantos minutos es la duración: ");
 bool duracionhoras = int.TryParse(Console.ReadLine(), out int duracion);
-var duracion2 = duracion / 60.0;
-var duracion3 = duracion % 60;
+if (!duracionhoras || duracion <=0 )
+{
+    Console.WriteLine("[Error] La duración debe ser un número mayor que 0");
+}
+else
+{
+    double horasDecimales = duracion / 60.0;
+    int horasEnteras = duracion / 60;
+    int minutosRestantes = duracion % 60;
 
-Console.WriteLine();
-Console.WriteLine("Solucion");
-Console.WriteLine($"Duracion en horas :  {duracion2:F2} (dato válido: {duracionhoras})");
-Console.WriteLine($"Duracion:  {(int)duracion2} h {duracion3} min");
+    string aviso;
+    if (duracion > 720)
+    {
+        aviso = "Excede el turno: renovar el bloqueo";
+    }
+    else if (duracion >= 480)
+    {
+        aviso = "Revisión del supervisor";
+    }
+    else
+    {
+        aviso = "Normal";
+    }
+    
+    Console.WriteLine();
+    Console.WriteLine("Solucion");
+    Console.WriteLine($"Duracion en horas :  {horasDecimales:F2} (dato válido: {duracionhoras})");
+    Console.WriteLine($"Duracion:            {(int)horasEnteras} h {minutosRestantes} min");
+    Console.WriteLine($"Aviso:               {aviso}");
+}
+
 
 //--------------------------------------------------------------------------------------------------------------------
 
@@ -57,18 +134,100 @@ const double KwAHp = 1.34102;
 Console.WriteLine($"{kw} kW convertidos es =  {kw * KwAHp:F2} hp (dato válido: {cambiohp})");
 
 
+
 //--------------------------------------------------------------------------------------------------------------------
 
 //LOTO 008 COSTO DE LOS CANDADOS DE UNA CUADRILLA
 
+bool datosvalidos = true;
 Console.Write(" Cuántos trabajadores hay en la cuadrilla: ");
-int.TryParse(Console.ReadLine(), out int trabajadores);
-
+bool nrotrabajadores = int.TryParse(Console.ReadLine(), out int trabajadores);
 Console.Write(" Cuántos candados quieres por trabajdor: ");
-int.TryParse(Console.ReadLine(), out int candados);
+bool nrocandados = int.TryParse(Console.ReadLine(), out int candados);
 
-const decimal PrecioCandado = 85.50m;
+if (!nrotrabajadores || trabajadores <= 0 )
+{
+    Console.WriteLine("[ERROR] Debe ingresar un numero de trabajadores mayor a 0");
+    datosvalidos = false;
+}
+if (!nrocandados || candados <= 0)
+{
+    Console.WriteLine("[ERROR] Debe ingresar un numero de candados mayor a 0");
+    datosvalidos = false;
+}
+if  (datosvalidos)
+{
+    const decimal PrecioCandado = 85.50m;
 
-Console.WriteLine($"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
+    Console.WriteLine(
+        $"Para {trabajadores} trabajadores, con  {candados} candados por cada trabajador, necesitas un total de S/ {(trabajadores * candados) * PrecioCandado:N2}");
+
+}
+
+//--------------------------------------------------------------------------------------------------------------------
+
+// LOTO 011 - PUEDE ESTE TRABAJADOR COLOCAR SU CANDADO?
+
+Console.WriteLine("Escribe la letra del rol que tengas:  a) Autorizado  s) Supervisor  f) Afectado): ");
+Console.Write("Elige (a/s/f): ");
+string rol = (Console.ReadLine() ?? "").Trim().ToLower();
+if (rol != "a" && rol != "s" && rol != "f")
+{
+    Console.WriteLine("[ERROR] Rol no válido, debe ser una de las letras: a | s | f ");
+}
+else
+{
+    Console.WriteLine("tiene capacitación vigente? (s/n):");
+    string capacitacion =  (Console.ReadLine() ?? "").Trim().ToLower();
+    if (capacitacion != "s" && capacitacion != "n")
+    {
+        Console.WriteLine("[ERROR] Responde s o n.");
+    }
+    else
+    {
+        bool esAutorizado = rol == "a";
+        bool capacitado = capacitacion == "s";
+        bool puedeBloquear = esAutorizado && capacitado;
+        
+        Console.WriteLine();
+        if (puedeBloquear)
+        {
+            Console.WriteLine("Puede colocar su candado");
+        }
+        else
+        {
+            Console.WriteLine("No Puede colocar su candado");
+            if (!esAutorizado)
+            {
+                Console.WriteLine("Razón: Solo un trabajdor Autorizado puede bloquear.");
+            }
+
+            if (!capacitado)
+            {
+                Console.WriteLine("Razón: Capacitación de LOTO vencida.");
+            }
+        }
+    }
+}
+
+//--------------------------------------------------------------------------------------------------------------------
+
+// LOTO 012 Como verificar energia cero segun la fuente
+
+Console.WriteLine("Que fuente de energía es: 1) Eléctrica  2) Mecánica  3) Hidráulica  4) Neumática  5) Química  6) Térmica  7) Gravitacional");
+Console.Write("Elige (1-7): ");
+int.TryParse(Console.ReadLine(), out int fuenteEnergia);
+string energia = fuenteEnergia switch
+{
+    1 => "Eléctrica: Medir ausencia de tensión con un detector o multímetro",
+    2 => "Mecánica: Intentar arrancar desde el control normal y confirmar que no se mueve",
+    3 => "Hidráulic: Manómetro en cero, con la presión residual liberada",
+    4 => "Neumática: Manómetro en cero, con la línea purgada",
+    5 => "Química: Líneas drenadas y válvulas cerradas; confirmar que no hay flujo",
+    6 => "Térmica: Medir la temperatura de la superficie y confirmar que es segura",
+    7 => "Gravitacional: Partes elevadas bajadas o calzadas mecánicamente",
+    _ => "Opción no válida"
+};
+Console.WriteLine(energia);
 
 //--------------------------------------------------------------------------------------------------------------------
