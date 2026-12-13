@@ -89,8 +89,8 @@ else
 Console.WriteLine("ESCRIBE LA ENTRADA EN MINUTOS POR FAVOR");
 Console.WriteLine();
 Console.Write(" Cuantos minutos es la duración: ");
-bool tiempoH = int.TryParse(Console.ReadLine(), out int duracion);
-if (!tiempoH || duracion <=0 )
+bool duracionValida = int.TryParse(Console.ReadLine(), out int duracion);
+if (!duracionValida || duracion <=0 )
 {
     Console.WriteLine("[ERROR] La duración debe ser un número mayor que 0");
 }
