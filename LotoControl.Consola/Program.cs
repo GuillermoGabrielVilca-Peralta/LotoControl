@@ -26,79 +26,93 @@ while (!salir)
                 Console.WriteLine("Registro de equipo");
                 bool fichaValida = true;
 
-                Console.Write("Codigo: ");
-                string codigo = (Console.ReadLine() ?? "").Trim();
-                if (string.IsNullOrWhiteSpace(codigo))
-                {
-                    Console.WriteLine("[ERROR] El código es obligatorio (V1).");
-                    fichaValida = false;
-                }
-
-                Console.Write("Nombre: ");
-                string nombre = (Console.ReadLine() ?? "").Trim();
-
-                Console.WriteLine("Área: 1) Chancado  2) Molienda  3) Flotación  4) Transporte de Mineral");
-                Console.Write("Elige (1-4): ");
-                int.TryParse(Console.ReadLine(), out int opcionArea);
+                string codigo;
                 string area;
-                switch (opcionArea)
+                
+                do
                 {
-                    case 1:
-                        area = "Chancado";
-                        break;
-                    case 2:
-                        area = "Molienda";
-                        break;
-                    case 3:
-                        area = "Flotación";
-                        break;
-                    case 4:
-                        area = "Transporte de Mineral";
-                        break;
-                    default:
-                        area = "";
-                        Console.WriteLine("[ERROR] Elige un área del 1 al 4 (V3).");
+                    Console.Write("Codigo: ");
+                    codigo = (Console.ReadLine() ?? "").Trim();
+                    if (string.IsNullOrWhiteSpace(codigo))
+                    {
+                        Console.WriteLine("[ERROR] El código es obligatorio (V1).");
                         fichaValida = false;
-                        break;
-                }
+                    }
 
-                Console.Write("Puntos de energia (1-10): ");
-                bool puntosValidos = int.TryParse(Console.ReadLine(), out int puntosEnergia);
-                if (!puntosValidos)
-                {
-                    Console.WriteLine("[ERROR] Los puntos de energía deben ser un número entero.");
-                    fichaValida = false;
-                }
-                else if (puntosEnergia < 1 || puntosEnergia > 10)
-                {
-                    Console.WriteLine("[ERROR] Los puntos de energía deben estar entre 1 y 10 (V2).");
-                    fichaValida = false;
-                }
+                } while (string.IsNullOrWhiteSpace(codigo));
 
-                Console.Write("¿En servicio? (s/n): ");
-                string respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
-                bool enServicio = respuesta == "s";
-                if (respuesta != "s" && respuesta != "n")
+                string nombre;
+                
+                Console.Write("Nombre: ");
+                nombre = (Console.ReadLine() ?? "").Trim();
+                do
                 {
-                    Console.WriteLine("[ERROR] Responde s o n (V4).");
-                    fichaValida = false;
-                }
+                    Console.WriteLine("Área: 1) Chancado  2) Molienda  3) Flotación  4) Transporte de Mineral");
+                    Console.Write("Elige (1-4): ");
+                    int.TryParse(Console.ReadLine(), out int opcionArea);
+                    switch (opcionArea)
+                    {
+                        case 1:
+                            area = "Chancado";
+                            break;
+                        case 2:
+                            area = "Molienda";
+                            break;
+                        case 3:
+                            area = "Flotación";
+                            break;
+                        case 4:
+                            area = "Transporte de Mineral";
+                            break;
+                        default:
+                            area = "";
+                            Console.WriteLine("[ERROR] Elige un área del 1 al 4 (V3).");
+                            fichaValida = false;
+                            break;
+                    }
+                } while (string.IsNullOrWhiteSpace(area));
 
+                int puntosEnergia;
+                bool puntosValidos;
+                do
+                {
+                    Console.Write("Puntos de energia (1-10): ");
+                    
+                    puntosValidos = int.TryParse(Console.ReadLine(), out puntosEnergia);
+                    if (!puntosValidos)
+                    {
+                        Console.WriteLine("[ERROR] Los puntos de energía deben ser un número entero.");
+                        fichaValida = false;
+                    }
+                    else if (puntosEnergia < 1 || puntosEnergia > 10)
+                    {
+                        Console.WriteLine("[ERROR] Los puntos de energía deben estar entre 1 y 10 (V2).");
+                        fichaValida = false;
+                    }
+                } while (!puntosValidos || puntosEnergia < 1 || puntosEnergia > 10 );
+
+                string respuesta;
+                bool enServicio;
+                do
+                {
+                    Console.Write("¿En servicio? (s/n): ");
+                    respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
+                    enServicio = respuesta == "s";
+                    if (respuesta != "s" && respuesta != "n")
+                    {
+                        Console.WriteLine("[ERROR] Responde s o n (V4).");
+                        fichaValida = false;
+                    }
+                } while (!enServicio);
                 Console.WriteLine();
-                if (fichaValida)
-                {
-                    Console.WriteLine("Ficha del equipo");
-                    Console.WriteLine($"Codigo:               {codigo}");
-                    Console.WriteLine($"Nombre:               {nombre}");
-                    Console.WriteLine($"Area:                 {area}");
-                    Console.WriteLine($"Puntos:               {puntosEnergia}");
-                    Console.WriteLine($"En servicio:          {(enServicio ? "Sí" : "No")}");
-                }
-                else
-                {
-                    Console.WriteLine("La ficha tiene errores. El equipo no se registró.");
-                }
 
+                Console.WriteLine("Ficha del equipo");
+                Console.WriteLine($"Codigo:               {codigo}");
+                Console.WriteLine($"Nombre:               {nombre}");
+                Console.WriteLine($"Area:                 {area}");
+                Console.WriteLine($"Puntos:               {puntosEnergia}"); 
+                Console.WriteLine($"En servicio:          {(enServicio ? "Sí" : "No")}");
+                
                 break;
             }
         case "2":
