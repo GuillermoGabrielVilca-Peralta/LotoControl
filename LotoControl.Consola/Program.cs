@@ -1,4 +1,6 @@
-﻿Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
+﻿using System.Diagnostics;
+
+Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
 
@@ -13,6 +15,7 @@ while (!salir)
     Console.WriteLine("4) Costo de candados de una cuadrilla");
     Console.WriteLine("5) ¿Puede colocar su candado?");
     Console.WriteLine("6) Verificar energía cero");
+    Console.WriteLine("7) Puntos de aislamiento");
     Console.WriteLine("0) Salir");
     Console.Write("Elige una opción: ");
     string opcionMenu = (Console.ReadLine() ?? "").Trim();
@@ -270,11 +273,70 @@ while (!salir)
                 Console.WriteLine(energia);
                 break;
             }
+        case "7":
+            {
+                int cantidadPuntos;
+                bool aislamientoValido;
+                
+                do
+                {
+                    Console.Write("Cuántos puntos de aislamiento tiene el equipo? (entre 1 a 10): ");
+                    
+                    aislamientoValido = int.TryParse(Console.ReadLine(), out cantidadPuntos);
+                    if (!aislamientoValido)
+                    {
+                        Console.WriteLine("[ERROR] Los puntos de aislamiento deben ser un número entero.");
+                        aislamientoValido = false;
+                    }
+                    else if (cantidadPuntos < 1 || cantidadPuntos > 10)
+                    {
+                        Console.WriteLine("[ERROR] Los puntos de aislamiento deben estar entre 1 y 10.");
+                        aislamientoValido = false;
+                    }
+                } while (!aislamientoValido || cantidadPuntos < 1 || cantidadPuntos > 10 );
+                
+                int ronda = 0;
+                for (int i = 1; i <= cantidadPuntos; i++)
+                {
+                    int fuente;
+                    bool fuenteValida;
+                    do
+                    {
+                        Console.WriteLine("Que fuente de energía es el punto de aislamiento: 1) Eléctrica  2) Mecánica  3) Hidráulica  4) Neumática  5) Química  6) Térmica  7) Gravitacional");
+                        Console.Write($"Elige el punto {i} - (1-7): ");
+                        fuenteValida = int.TryParse(Console.ReadLine(), out fuente);
+                        
+                        if (!fuenteValida || fuente < 1 || fuente > 7)
+                        {
+                            Console.WriteLine("[ERROR] Debes poner un numero entero del 1 al 7.");
+                        }
+                    } while ( !fuenteValida || fuente < 1 || fuente > 7 );
+                    
+                    string fuenteEnergia = fuente switch
+                    {
+                        1 => "Eléctrica: Medir ausencia de tensión con un detector o multímetro",
+                        2 => "Mecánica: Intentar arrancar desde el control normal y confirmar que no se mueve",
+                        3 => "Hidráulica: Manómetro en cero, con la presión residual liberada",
+                        4 => "Neumática: Manómetro en cero, con la línea purgada",
+                        5 => "Química: Líneas drenadas y válvulas cerradas; confirmar que no hay flujo",
+                        6 => "Térmica: Medir la temperatura de la superficie y confirmar que es segura",
+                        7 => "Gravitacional: Partes elevadas bajadas o calzadas mecánicamente",
+                        _ => "Opción no válida"
+                    };
+                    Console.WriteLine($"Punto {i}: {fuenteEnergia}");
+                    if (fuente == 1)
+                    {
+                        ronda++;
+                    }
+                } 
+                Console.WriteLine($"Resumen: {cantidadPuntos} puntos de aislamiento, {ronda} eléctricos.");
+                break;
+            }
         case "0":
             salir = true;
             break;
         default:
-            Console.WriteLine("[ERROR] Opción no válida. Elige un número del 0 al 6.");
+            Console.WriteLine("[ERROR] Opción no válida. Elige un número del 0 al 7.");
             break;
     }
 }
