@@ -27,7 +27,6 @@ while (!salir)
                 // LOTO 005 / LOTO 0-10 Registrar y validar un equipo
 
                 Console.WriteLine("Registro de equipo");
-                bool fichaValida = true;
 
                 string codigo;
                 string area;
@@ -39,7 +38,6 @@ while (!salir)
                     if (string.IsNullOrWhiteSpace(codigo))
                     {
                         Console.WriteLine("[ERROR] El código es obligatorio (V1).");
-                        fichaValida = false;
                     }
 
                 } while (string.IsNullOrWhiteSpace(codigo));
@@ -70,7 +68,6 @@ while (!salir)
                         default:
                             area = "";
                             Console.WriteLine("[ERROR] Elige un área del 1 al 4 (V3).");
-                            fichaValida = false;
                             break;
                     }
                 } while (string.IsNullOrWhiteSpace(area));
@@ -85,12 +82,10 @@ while (!salir)
                     if (!puntosValidos)
                     {
                         Console.WriteLine("[ERROR] Los puntos de energía deben ser un número entero.");
-                        fichaValida = false;
                     }
                     else if (puntosEnergia < 1 || puntosEnergia > 10)
                     {
                         Console.WriteLine("[ERROR] Los puntos de energía deben estar entre 1 y 10 (V2).");
-                        fichaValida = false;
                     }
                 } while (!puntosValidos || puntosEnergia < 1 || puntosEnergia > 10 );
 
@@ -104,7 +99,6 @@ while (!salir)
                     if (respuesta != "s" && respuesta != "n")
                     {
                         Console.WriteLine("[ERROR] Responde s o n (V4).");
-                        fichaValida = false;
                     }
                 } while (!enServicio);
                 Console.WriteLine();
