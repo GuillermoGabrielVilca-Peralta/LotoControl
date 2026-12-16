@@ -95,12 +95,12 @@ while (!salir)
                 {
                     Console.Write("¿En servicio? (s/n): ");
                     respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
-                    enServicio = respuesta == "s";
                     if (respuesta != "s" && respuesta != "n")
                     {
                         Console.WriteLine("[ERROR] Responde s o n (V4).");
                     }
-                } while (!enServicio);
+                } while (respuesta != "s" && respuesta != "n");
+                enServicio = (respuesta == "s");
                 Console.WriteLine();
 
                 Console.WriteLine("Ficha del equipo");
