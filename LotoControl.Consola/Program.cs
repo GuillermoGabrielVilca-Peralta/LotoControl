@@ -1,5 +1,4 @@
-﻿using System.Diagnostics;
-
+﻿
 Console.WriteLine("LotoControl v0.1 - sistema de gestión de bloqueos LOTO");
 
 //--------------------------------------------------------------------------------------------------------------------
@@ -280,16 +279,14 @@ while (!salir)
                     if (!aislamientoValido)
                     {
                         Console.WriteLine("[ERROR] Los puntos de aislamiento deben ser un número entero.");
-                        aislamientoValido = false;
                     }
                     else if (cantidadPuntos < 1 || cantidadPuntos > 10)
                     {
                         Console.WriteLine("[ERROR] Los puntos de aislamiento deben estar entre 1 y 10.");
-                        aislamientoValido = false;
                     }
                 } while (!aislamientoValido || cantidadPuntos < 1 || cantidadPuntos > 10 );
                 
-                int ronda = 0;
+                int nroPuntosElectricos = 0;
                 for (int i = 1; i <= cantidadPuntos; i++)
                 {
                     int fuente;
@@ -320,10 +317,10 @@ while (!salir)
                     Console.WriteLine($"Punto {i}: {fuenteEnergia}");
                     if (fuente == 1)
                     {
-                        ronda++;
+                        nroPuntosElectricos++;
                     }
                 } 
-                Console.WriteLine($"Resumen: {cantidadPuntos} puntos de aislamiento, {ronda} eléctricos.");
+                Console.WriteLine($"Resumen: {cantidadPuntos} puntos de aislamiento, {nroPuntosElectricos} eléctricos.");
                 break;
             }
         case "0":
